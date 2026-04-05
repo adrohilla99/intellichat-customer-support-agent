@@ -6,7 +6,6 @@ from typing import Any
 
 from app.core.exceptions import DatasetValidationError
 
-
 REQUIRED_FIELDS = {"tag", "patterns", "responses"}
 MIN_PATTERNS = 3
 MIN_RESPONSES = 2
@@ -52,8 +51,6 @@ def load_and_validate(dataset_path: pathlib.Path) -> dict[str, Any]:
             )
         for p in intent["patterns"]:
             if not isinstance(p, str) or not p.strip():
-                raise DatasetValidationError(
-                    f"Empty or non-string pattern in intent '{tag}'"
-                )
+                raise DatasetValidationError(f"Empty or non-string pattern in intent '{tag}'")
 
     return data

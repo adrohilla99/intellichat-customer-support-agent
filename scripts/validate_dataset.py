@@ -3,8 +3,8 @@
 import pathlib
 import sys
 
-from app.ml.datasets.validator import load_and_validate
 from app.core.exceptions import DatasetValidationError
+from app.ml.datasets.validator import load_and_validate
 
 
 def main() -> None:
