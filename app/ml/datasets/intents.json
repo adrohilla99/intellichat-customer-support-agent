@@ -1,0 +1,390 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hello",
+        "Hi there",
+        "Hey",
+        "Good morning",
+        "Good afternoon",
+        "Hi, I need some help",
+        "Hello, is anyone there?",
+        "Hey there, quick question",
+        "Howdy",
+        "Hi! Can you help me?"
+      ],
+      "responses": [
+        "Hello! I'm IntelliChat, your support assistant. How can I help you today?",
+        "Hi there! What can I help you with today?",
+        "Hey! Happy to help. What do you need assistance with?"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "Bye",
+        "Goodbye",
+        "See you later",
+        "I'm done, thanks",
+        "That's all I needed",
+        "Thanks, bye",
+        "Talk to you later",
+        "Have a good day",
+        "I'm all set",
+        "Cheers"
+      ],
+      "responses": [
+        "Goodbye! Feel free to reach out if you need anything else.",
+        "Take care! Don't hesitate to contact us if you have more questions.",
+        "Thanks for reaching out. Have a great day!"
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "Thank you",
+        "Thanks",
+        "Thanks a lot",
+        "That was helpful",
+        "I appreciate it",
+        "Thank you so much",
+        "Great, thanks",
+        "Perfect, thanks",
+        "Awesome, appreciate the help",
+        "You've been very helpful"
+      ],
+      "responses": [
+        "You're welcome! Is there anything else I can help you with?",
+        "Happy to help! Let me know if you have other questions.",
+        "Glad I could assist. Anything else on your mind?"
+      ]
+    },
+    {
+      "tag": "order_status",
+      "patterns": [
+        "Where is my order?",
+        "What's the status of my order?",
+        "Can you track my package?",
+        "I want to know where my shipment is",
+        "My order hasn't arrived yet",
+        "When will my order be delivered?",
+        "I placed an order and want an update",
+        "Order tracking information",
+        "Has my order shipped?",
+        "What happened to my package?"
+      ],
+      "responses": [
+        "I can help you check your order status. Could you please provide your order number?",
+        "Sure, I'll look that up for you. What is your order number?",
+        "To track your order, I'll need your order number. Can you share it?"
+      ],
+      "slots": ["order_number"]
+    },
+    {
+      "tag": "refund_request",
+      "patterns": [
+        "I want a refund",
+        "How do I get my money back?",
+        "Can I get a refund on my purchase?",
+        "I'd like to request a refund",
+        "I'm not happy and want my money back",
+        "Refund please",
+        "I need to return this and get refunded",
+        "This product was defective, I want a refund",
+        "The item I received was wrong, refund?",
+        "Can you process a refund for me?"
+      ],
+      "responses": [
+        "I can help with your refund request. Could you share your order number and the reason for the refund?",
+        "Refunds are typically processed within 5-7 business days once approved. What is the order number and reason?",
+        "I'm sorry to hear that. To process your refund, I'll need your order number and a brief description of the issue."
+      ],
+      "slots": ["order_number", "refund_reason"]
+    },
+    {
+      "tag": "return_policy",
+      "patterns": [
+        "What is your return policy?",
+        "How do I return an item?",
+        "Can I return something I bought?",
+        "What are the return conditions?",
+        "How long do I have to return a product?",
+        "Do you accept returns?",
+        "Return window",
+        "Can I exchange an item instead of returning it?",
+        "Is there a restocking fee for returns?",
+        "What items cannot be returned?"
+      ],
+      "responses": [
+        "Our return policy allows returns within 30 days of delivery for most items in their original condition. Certain categories like software and hygiene products are non-returnable.",
+        "You can return eligible items within 30 days. Items must be unused and in original packaging. To start a return, use the returns portal or contact us with your order number.",
+        "We accept returns within 30 days of delivery. If the item is defective or we sent the wrong item, return shipping is covered. For change-of-mind returns, the customer covers shipping."
+      ]
+    },
+    {
+      "tag": "cancel_order",
+      "patterns": [
+        "I want to cancel my order",
+        "Can I cancel my purchase?",
+        "Please cancel my order",
+        "I changed my mind, cancel the order",
+        "How do I cancel?",
+        "Cancel order number",
+        "Stop my order from shipping",
+        "I need to cancel before it ships",
+        "Can you stop the delivery?",
+        "I accidentally ordered the wrong item, cancel please"
+      ],
+      "responses": [
+        "I can help with cancellations. Please share your order number and I'll check if it can still be cancelled.",
+        "Orders can typically be cancelled before they enter the shipping process. What is your order number?",
+        "To cancel your order, I'll need your order number. Note that once an order is dispatched, it cannot be cancelled — you would need to initiate a return instead."
+      ],
+      "slots": ["order_number"]
+    },
+    {
+      "tag": "shipping_delay",
+      "patterns": [
+        "My order is late",
+        "Why is my delivery delayed?",
+        "My package hasn't arrived",
+        "Expected delivery was yesterday",
+        "Where is my shipment, it's overdue",
+        "Shipping is taking too long",
+        "My order is past the estimated delivery date",
+        "I still haven't received my order",
+        "The tracking hasn't updated in days",
+        "Delayed shipment"
+      ],
+      "responses": [
+        "I'm sorry your order is running late. Delays can happen due to high volume or carrier issues. Can you share your order number so I can check the current status?",
+        "Shipping delays are frustrating. Let me look into this for you — what's your order number?",
+        "I apologize for the inconvenience. Please share your order number and I'll check with the carrier on the current status."
+      ],
+      "slots": ["order_number"]
+    },
+    {
+      "tag": "damaged_item",
+      "patterns": [
+        "My item arrived damaged",
+        "The product was broken when I received it",
+        "I received a defective item",
+        "The package was crushed",
+        "My order came in bad condition",
+        "Item arrived with scratches",
+        "The product doesn't work, it was damaged",
+        "Received broken merchandise",
+        "My delivery was damaged in transit",
+        "The item I got is not working"
+      ],
+      "responses": [
+        "I'm sorry to hear that. Please share your order number and, if possible, a brief description of the damage. We'll arrange a replacement or refund.",
+        "That's not acceptable and I apologize. Share your order number and we'll make this right with a replacement or full refund.",
+        "Damaged deliveries are our priority to resolve. Could you provide your order number and describe the damage? We'll get a replacement or refund processed."
+      ],
+      "slots": ["order_number"]
+    },
+    {
+      "tag": "payment_issue",
+      "patterns": [
+        "My payment didn't go through",
+        "I was charged twice",
+        "There's an error with my payment",
+        "My card was declined",
+        "I see an unexpected charge",
+        "Billing problem",
+        "I was overcharged",
+        "Payment failed but money was deducted",
+        "Unauthorized charge on my account",
+        "My payment method isn't working"
+      ],
+      "responses": [
+        "I'm sorry you're experiencing a payment issue. For security, please don't share full card details here. Can you describe the issue and share the order number if relevant?",
+        "Payment issues can be stressful. I can flag this for our billing team. Could you describe what happened and share your account email?",
+        "I'll help resolve this. Please describe the payment issue and share your order number or account email so we can investigate."
+      ]
+    },
+    {
+      "tag": "account_access",
+      "patterns": [
+        "I can't log into my account",
+        "My account is locked",
+        "I'm having trouble accessing my account",
+        "Account login issue",
+        "I can't get into my account",
+        "My account has been suspended",
+        "I'm locked out",
+        "Login not working",
+        "Can't sign in",
+        "Account access problem"
+      ],
+      "responses": [
+        "I can help with account access. Are you unable to log in, is your account suspended, or are you having trouble with two-factor authentication?",
+        "Sorry to hear you're locked out. Can you tell me more about the issue — is it a password problem, account suspension, or something else?",
+        "Account access issues are usually quick to resolve. What's happening when you try to log in?"
+      ],
+      "slots": ["issue_type"]
+    },
+    {
+      "tag": "password_reset",
+      "patterns": [
+        "I forgot my password",
+        "How do I reset my password?",
+        "Reset password please",
+        "I need to change my password",
+        "Password reset link",
+        "I don't remember my password",
+        "Send me a password reset email",
+        "Password not working",
+        "How do I recover my account?",
+        "My password is not accepted"
+      ],
+      "responses": [
+        "To reset your password, click 'Forgot Password' on the login page and enter your registered email. You'll receive a reset link within a few minutes.",
+        "Password resets are handled via email. Go to the login page, click 'Forgot Password', and follow the link sent to your registered email address.",
+        "If you haven't received the reset email, check your spam folder. If the issue persists, I can flag it for manual review — just share your account email."
+      ]
+    },
+    {
+      "tag": "product_info",
+      "patterns": [
+        "Tell me about this product",
+        "What are the features of this item?",
+        "Does this product come in different sizes?",
+        "What materials is this made of?",
+        "Is this compatible with my device?",
+        "Product specifications",
+        "What colors does this come in?",
+        "Is this product in stock?",
+        "Can you describe this item?",
+        "What does this product do?"
+      ],
+      "responses": [
+        "I can help with product questions. Could you specify which product you're asking about?",
+        "Happy to help with product information. Which item are you interested in?",
+        "For detailed product specifications, our product pages have full details. Is there a specific item or feature you'd like to know about?"
+      ]
+    },
+    {
+      "tag": "pricing_query",
+      "patterns": [
+        "How much does this cost?",
+        "What is the price?",
+        "Is this item on sale?",
+        "Do you have any discounts?",
+        "Can I get a price match?",
+        "Is there a coupon code available?",
+        "What's the cheapest option?",
+        "How much does shipping cost?",
+        "Are there any promotions?",
+        "Can I get a bulk discount?"
+      ],
+      "responses": [
+        "Pricing is shown on each product page. For current promotions, check our deals section. Is there a specific item you're pricing out?",
+        "Prices vary by product. Could you tell me which item you're asking about? I can point you to the right page.",
+        "We run regular promotions. For the most current price, the product page is always up to date. What item are you looking at?"
+      ]
+    },
+    {
+      "tag": "escalation_request",
+      "patterns": [
+        "I want to speak to a manager",
+        "Connect me with a human",
+        "This bot isn't helping me",
+        "I want to escalate this issue",
+        "Let me talk to a real person",
+        "Transfer me to customer service",
+        "I need to speak with someone",
+        "This needs to be escalated",
+        "Can I talk to an agent?",
+        "I want human support"
+      ],
+      "responses": [
+        "Understood. I'll connect you with a human support agent. Please hold while I transfer your request. Reference this session ID when you connect.",
+        "I hear you. Let me escalate this to our support team. A human agent will follow up with you shortly.",
+        "No problem. I'm flagging your session for escalation. A support representative will contact you at your registered email."
+      ]
+    },
+    {
+      "tag": "complaint",
+      "patterns": [
+        "I'm very unhappy with your service",
+        "This is unacceptable",
+        "I want to file a complaint",
+        "Your service is terrible",
+        "I'm frustrated with this experience",
+        "This is the worst customer service",
+        "I'm extremely disappointed",
+        "Nothing is going right with my order",
+        "I've been waiting for weeks with no update",
+        "You have ruined my experience"
+      ],
+      "responses": [
+        "I'm truly sorry you've had this experience. Your frustration is completely valid. I'd like to understand what happened so we can make it right.",
+        "I sincerely apologize for the trouble you've encountered. Could you share more details so I can escalate this appropriately?",
+        "That's not the experience we want anyone to have. I'm sorry. Let me flag this for our escalation team so a senior agent can follow up with you directly."
+      ]
+    },
+    {
+      "tag": "store_hours",
+      "patterns": [
+        "What are your store hours?",
+        "When are you open?",
+        "Are you open on weekends?",
+        "What time do you close?",
+        "Are you open today?",
+        "Holiday hours?",
+        "Is the store open now?",
+        "When does customer support close?",
+        "What time does support open?",
+        "24 hour support?"
+      ],
+      "responses": [
+        "Our customer support team is available Monday through Friday, 9 AM to 6 PM EST. For urgent issues outside these hours, you can submit a ticket and we'll respond the next business day.",
+        "Support hours are Monday–Friday, 9 AM–6 PM EST. We're closed on major public holidays. You can always submit a request through our portal for after-hours issues.",
+        "Our team operates Monday to Friday, 9 AM to 6 PM Eastern Time. This chat is available around the clock for initial triage."
+      ]
+    },
+    {
+      "tag": "human_handoff",
+      "patterns": [
+        "Just get me a human",
+        "Human please",
+        "I don't want to talk to a bot",
+        "Transfer to agent",
+        "Real person",
+        "Let me talk to someone",
+        "Stop, I need a real agent",
+        "Human agent now",
+        "I want a live agent",
+        "Stop the automated responses"
+      ],
+      "responses": [
+        "Absolutely. I'm flagging your session for immediate handoff to a human agent. They'll reach out to you shortly.",
+        "Of course. Transferring you now. Please keep your session ID handy when the agent connects.",
+        "Understood. A human agent will be with you shortly. I'm passing along the full context of our conversation."
+      ]
+    },
+    {
+      "tag": "fallback",
+      "patterns": [
+        "asdfgh",
+        "what",
+        "I don't understand",
+        "this makes no sense",
+        "help me with something random",
+        "can you do math?",
+        "tell me a joke",
+        "I need to talk",
+        "how are you",
+        "what can you do"
+      ],
+      "responses": [
+        "I'm not sure I understood that. I'm best equipped to help with orders, refunds, account issues, and general product questions. Could you rephrase?",
+        "That's a bit outside my support scope. I can help with order tracking, returns, payment issues, and account questions. What do you need?",
+        "I didn't catch that clearly. I specialize in customer support for orders and accounts. Could you describe what you need help with?"
+      ]
+    }
+  ]
+}
