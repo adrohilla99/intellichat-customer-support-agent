@@ -2,21 +2,26 @@
 
 import pytest
 from fastapi.testclient import TestClient
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
 from app.main import create_app
 
 
 @pytest.fixture
 def client():
-    """Test client with a mocked predictor so no artifact is needed."""
+    """Test client with mocked predictor and isolated in-memory DB."""
     from sqlalchemy import create_engine
     from sqlalchemy.orm import Session
+    from sqlalchemy.pool import StaticPool
     from app.db.base import Base
     from app.db.session import get_db
     from app.ml.training.predict import PredictionResult
 
-    engine = create_engine("sqlite:///:memory:")
+    engine = create_engine(
+        "sqlite:///:memory:",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
     Base.metadata.create_all(engine)
 
     mock_prediction = PredictionResult(
@@ -122,11 +127,16 @@ def test_model_info_endpoint(client: TestClient) -> None:
 def test_low_confidence_chat_returns_fallback_routing(client: TestClient) -> None:
     from sqlalchemy import create_engine
     from sqlalchemy.orm import Session
+    from sqlalchemy.pool import StaticPool
     from app.db.base import Base
     from app.db.session import get_db
     from app.ml.training.predict import PredictionResult
 
-    engine = create_engine("sqlite:///:memory:")
+    engine = create_engine(
+        "sqlite:///:memory:",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
     Base.metadata.create_all(engine)
 
     mock_low = PredictionResult(
