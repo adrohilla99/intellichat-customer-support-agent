@@ -1,6 +1,6 @@
 """Repository for feedback persistence and retraining data export."""
 
-from typing import Any, Optional
+from typing import Any
 
 from sqlalchemy import func
 from sqlalchemy.orm import Session
@@ -18,9 +18,9 @@ class FeedbackRepository:
         self,
         conversation_id: int,
         rating: int,
-        corrected_intent: Optional[str],
-        corrected_response: Optional[str],
-        comment: Optional[str],
+        corrected_intent: str | None,
+        corrected_response: str | None,
+        comment: str | None,
     ) -> Feedback:
         """Persist user feedback and return the saved record."""
         if not 1 <= rating <= 5:
@@ -68,7 +68,8 @@ class FeedbackRepository:
         corrections = (
             self._session.query(func.count(Feedback.id))
             .filter(Feedback.corrected_intent.isnot(None))
-            .scalar() or 0
+            .scalar()
+            or 0
         )
         return {
             "total_feedback": total,

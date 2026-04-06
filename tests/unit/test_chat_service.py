@@ -1,12 +1,13 @@
 """Tests for the chat service turn handling with mocked predictor."""
 
-import pytest
 from unittest.mock import MagicMock
 
+import pytest
+
+from app.ml.training.predict import PredictionResult
 from app.services.chat_service import ChatService, ChatTurnResult
 from app.services.context_service import ContextService
 from app.services.response_service import ResponseOrchestrator
-from app.ml.training.predict import PredictionResult
 
 
 def make_prediction(intent: str, confidence: float, routing: str) -> PredictionResult:
@@ -19,7 +20,9 @@ def chat_service() -> ChatService:
     predictor.predict.return_value = make_prediction("greeting", 0.92, "direct_answer")
     context_service = ContextService()
     orchestrator = ResponseOrchestrator()
-    return ChatService(predictor=predictor, context_service=context_service, orchestrator=orchestrator)
+    return ChatService(
+        predictor=predictor, context_service=context_service, orchestrator=orchestrator
+    )
 
 
 def test_handle_turn_returns_chat_turn_result(chat_service: ChatService) -> None:
@@ -47,7 +50,9 @@ def test_order_status_flow_asks_for_order_number() -> None:
     predictor.predict.return_value = make_prediction("order_status", 0.90, "direct_answer")
     context_service = ContextService()
     orchestrator = ResponseOrchestrator()
-    service = ChatService(predictor=predictor, context_service=context_service, orchestrator=orchestrator)
+    service = ChatService(
+        predictor=predictor, context_service=context_service, orchestrator=orchestrator
+    )
 
     result = service.handle_turn("sess-order", "where is my order?")
     assert "order number" in result.bot_response.lower() or "order #" in result.bot_response.lower()
@@ -58,7 +63,9 @@ def test_second_turn_with_order_number_resolves_slot() -> None:
     predictor.predict.return_value = make_prediction("order_status", 0.90, "direct_answer")
     context_service = ContextService()
     orchestrator = ResponseOrchestrator()
-    service = ChatService(predictor=predictor, context_service=context_service, orchestrator=orchestrator)
+    service = ChatService(
+        predictor=predictor, context_service=context_service, orchestrator=orchestrator
+    )
 
     # First turn: ask about order
     service.handle_turn("sess-slot", "where is my order?")

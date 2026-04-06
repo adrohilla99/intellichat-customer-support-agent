@@ -1,8 +1,7 @@
 """Tests for the NLP preprocessing pipeline."""
 
-import pytest
-from app.ml.preprocessing.text_cleaner import TextCleaner
 from app.ml.preprocessing.normalizer import TextNormalizer
+from app.ml.preprocessing.text_cleaner import TextCleaner
 
 
 class TestTextCleaner:

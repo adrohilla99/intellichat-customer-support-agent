@@ -9,11 +9,9 @@ Provides:
 import pathlib
 from dataclasses import dataclass, field
 
-import numpy as np
-
 from app.core.config import get_settings
 from app.core.exceptions import ArtifactLoadError, IntentClassifierNotLoadedError
-from app.ml.utils.serialization import load_label_map, load_metadata
+from app.ml.utils.serialization import load_label_map
 
 
 @dataclass
@@ -109,9 +107,7 @@ class IntentPredictor:
             IntentClassifierNotLoadedError: if load() has not been called.
         """
         if self._model is None:
-            raise IntentClassifierNotLoadedError(
-                "Call IntentPredictor.load() before predict()"
-            )
+            raise IntentClassifierNotLoadedError("Call IntentPredictor.load() before predict()")
 
         import tensorflow as tf
 
@@ -123,8 +119,7 @@ class IntentPredictor:
         top_intent = self._index_to_label.get(top_idx, "fallback")
 
         all_scores = {
-            self._index_to_label.get(i, str(i)): round(float(p), 4)
-            for i, p in enumerate(probs)
+            self._index_to_label.get(i, str(i)): round(float(p), 4) for i, p in enumerate(probs)
         }
 
         routing = self._router.route(top_conf)

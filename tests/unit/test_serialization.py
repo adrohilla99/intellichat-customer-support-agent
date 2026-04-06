@@ -1,7 +1,6 @@
 """Tests for model artifact serialization utilities."""
 
 import pathlib
-import tempfile
 
 import pytest
 

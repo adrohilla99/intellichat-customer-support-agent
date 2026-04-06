@@ -7,7 +7,6 @@ sessions would need to be stored in Redis or a shared database.
 
 import threading
 from dataclasses import dataclass, field
-from typing import Optional
 
 
 @dataclass
@@ -24,7 +23,7 @@ class SessionContext:
 
     session_id: str
     turn_count: int = 0
-    previous_intent: Optional[str] = None
+    previous_intent: str | None = None
     slots: dict[str, str] = field(default_factory=dict)
     history: list[tuple[str, str]] = field(default_factory=list)
 
@@ -38,7 +37,7 @@ class SessionContext:
         """Store a collected slot value."""
         self.slots[name] = value
 
-    def get_slot(self, name: str) -> Optional[str]:
+    def get_slot(self, name: str) -> str | None:
         """Retrieve a slot value, or None if not yet collected."""
         return self.slots.get(name)
 

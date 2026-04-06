@@ -26,7 +26,6 @@ def evaluate_artifact(artifacts_dir: pathlib.Path | None = None) -> None:
     builder = DatasetBuilder()
     texts, labels = builder.build_examples()
     x = np.array(texts).reshape(-1, 1)
-    y = np.array(labels)
 
     predictions = model.predict(tf.constant(x), verbose=0)
     predicted_labels = predictions.argmax(axis=1).tolist()

@@ -1,8 +1,9 @@
 """Integration tests for FastAPI routes."""
 
+from unittest.mock import MagicMock
+
 import pytest
 from fastapi.testclient import TestClient
-from unittest.mock import MagicMock
 
 from app.main import create_app
 
@@ -13,6 +14,7 @@ def client():
     from sqlalchemy import create_engine
     from sqlalchemy.orm import Session
     from sqlalchemy.pool import StaticPool
+
     from app.db.base import Base
     from app.db.session import get_db
     from app.ml.training.predict import PredictionResult
@@ -83,11 +85,14 @@ def test_feedback_endpoint_saves_feedback(client: TestClient) -> None:
     conv_id = chat_resp.json()["conversation_id"]
 
     # Submit feedback
-    fb_resp = client.post("/feedback", json={
-        "conversation_id": conv_id,
-        "rating": 5,
-        "comment": "Great response!",
-    })
+    fb_resp = client.post(
+        "/feedback",
+        json={
+            "conversation_id": conv_id,
+            "rating": 5,
+            "comment": "Great response!",
+        },
+    )
     assert fb_resp.status_code == 200
     fb_data = fb_resp.json()
     assert fb_data["rating"] == 5
@@ -95,10 +100,13 @@ def test_feedback_endpoint_saves_feedback(client: TestClient) -> None:
 
 
 def test_feedback_invalid_rating_returns_422(client: TestClient) -> None:
-    response = client.post("/feedback", json={
-        "conversation_id": 1,
-        "rating": 6,
-    })
+    response = client.post(
+        "/feedback",
+        json={
+            "conversation_id": 1,
+            "rating": 6,
+        },
+    )
     assert response.status_code == 422
 
 
@@ -128,6 +136,7 @@ def test_low_confidence_chat_returns_fallback_routing(client: TestClient) -> Non
     from sqlalchemy import create_engine
     from sqlalchemy.orm import Session
     from sqlalchemy.pool import StaticPool
+
     from app.db.base import Base
     from app.db.session import get_db
     from app.ml.training.predict import PredictionResult
@@ -149,6 +158,7 @@ def test_low_confidence_chat_returns_fallback_routing(client: TestClient) -> Non
     mock_predictor.predict.return_value = mock_low
 
     from app.main import create_app
+
     app = create_app(predictor_override=mock_predictor)
 
     def override_get_db():
@@ -163,6 +173,7 @@ def test_low_confidence_chat_returns_fallback_routing(client: TestClient) -> Non
     app.dependency_overrides[get_db] = override_get_db
 
     from fastapi.testclient import TestClient
+
     low_client = TestClient(app)
 
     response = low_client.post("/chat", json={"session_id": "low-sess", "message": "asdfgh"})

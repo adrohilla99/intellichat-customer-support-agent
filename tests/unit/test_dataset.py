@@ -2,7 +2,6 @@
 
 import json
 import pathlib
-import pytest
 
 DATASET_PATH = pathlib.Path("app/ml/datasets/intents.json")
 
@@ -33,17 +32,13 @@ def test_all_intents_have_required_fields() -> None:
 def test_all_patterns_non_empty() -> None:
     data = load_dataset()
     for intent in data["intents"]:
-        assert len(intent["patterns"]) >= 3, (
-            f"Intent '{intent['tag']}' has fewer than 3 patterns"
-        )
+        assert len(intent["patterns"]) >= 3, f"Intent '{intent['tag']}' has fewer than 3 patterns"
 
 
 def test_all_responses_non_empty() -> None:
     data = load_dataset()
     for intent in data["intents"]:
-        assert len(intent["responses"]) >= 2, (
-            f"Intent '{intent['tag']}' has fewer than 2 responses"
-        )
+        assert len(intent["responses"]) >= 2, f"Intent '{intent['tag']}' has fewer than 2 responses"
 
 
 def test_no_duplicate_tags() -> None:
@@ -56,11 +51,25 @@ def test_required_intents_present() -> None:
     data = load_dataset()
     tags = {i["tag"] for i in data["intents"]}
     required = {
-        "greeting", "goodbye", "thanks", "order_status", "refund_request",
-        "return_policy", "cancel_order", "shipping_delay", "damaged_item",
-        "payment_issue", "account_access", "password_reset", "product_info",
-        "pricing_query", "escalation_request", "complaint", "store_hours",
-        "human_handoff", "fallback",
+        "greeting",
+        "goodbye",
+        "thanks",
+        "order_status",
+        "refund_request",
+        "return_policy",
+        "cancel_order",
+        "shipping_delay",
+        "damaged_item",
+        "payment_issue",
+        "account_access",
+        "password_reset",
+        "product_info",
+        "pricing_query",
+        "escalation_request",
+        "complaint",
+        "store_hours",
+        "human_handoff",
+        "fallback",
     }
     missing = required - tags
     assert not missing, f"Missing intents: {missing}"
@@ -70,6 +79,6 @@ def test_patterns_are_strings() -> None:
     data = load_dataset()
     for intent in data["intents"]:
         for pattern in intent["patterns"]:
-            assert isinstance(pattern, str), (
-                f"Pattern in '{intent['tag']}' is not a string: {pattern}"
-            )
+            assert isinstance(
+                pattern, str
+            ), f"Pattern in '{intent['tag']}' is not a string: {pattern}"

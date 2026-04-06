@@ -1,12 +1,12 @@
 """Service layer for feedback submission and statistics."""
 
-from typing import Any, Optional
+from typing import Any
 
 from sqlalchemy.orm import Session
 
+from app.db.models import Feedback
 from app.db.repositories.conversation_repository import ConversationRepository
 from app.db.repositories.feedback_repository import FeedbackRepository
-from app.db.models import Feedback
 
 
 class FeedbackService:
@@ -20,9 +20,9 @@ class FeedbackService:
         self,
         conversation_id: int,
         rating: int,
-        corrected_intent: Optional[str] = None,
-        corrected_response: Optional[str] = None,
-        comment: Optional[str] = None,
+        corrected_intent: str | None = None,
+        corrected_response: str | None = None,
+        comment: str | None = None,
     ) -> Feedback:
         """Validate and persist user feedback.
 

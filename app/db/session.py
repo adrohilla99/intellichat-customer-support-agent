@@ -5,17 +5,19 @@ for use throughout the application. The session is also exposed as a
 FastAPI dependency via get_db().
 """
 
+from collections.abc import Generator
 from contextlib import contextmanager
-from typing import Generator
+from typing import Any
 
 from sqlalchemy import create_engine
+from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import get_settings
 from app.db.base import Base
 
 
-def _make_engine():
+def _make_engine() -> Engine:
     settings = get_settings()
     return create_engine(
         settings.database_url,
@@ -23,18 +25,18 @@ def _make_engine():
     )
 
 
-_engine = None
-_SessionLocal = None
+_engine: Engine | None = None
+_SessionLocal: Any = None
 
 
-def get_engine():
+def get_engine() -> Engine:
     global _engine
     if _engine is None:
         _engine = _make_engine()
     return _engine
 
 
-def get_session_factory():
+def get_session_factory() -> Any:
     global _SessionLocal
     if _SessionLocal is None:
         _SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=get_engine())
@@ -49,8 +51,8 @@ def init_db() -> None:
 @contextmanager
 def get_db_context() -> Generator[Session, None, None]:
     """Context manager for database sessions."""
-    SessionLocal = get_session_factory()
-    session = SessionLocal()
+    session_factory = get_session_factory()
+    session = session_factory()
     try:
         yield session
         session.commit()
@@ -63,8 +65,8 @@ def get_db_context() -> Generator[Session, None, None]:
 
 def get_db() -> Generator[Session, None, None]:
     """FastAPI dependency for database sessions."""
-    SessionLocal = get_session_factory()
-    session = SessionLocal()
+    session_factory = get_session_factory()
+    session = session_factory()
     try:
         yield session
         session.commit()

@@ -5,7 +5,6 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
 from app.db.base import Base
-from app.db.models import Conversation, Feedback
 from app.db.repositories.conversation_repository import ConversationRepository
 from app.db.repositories.feedback_repository import FeedbackRepository
 
@@ -36,7 +35,14 @@ class TestConversationRepository:
     def test_get_by_session_id(self, db_session: Session) -> None:
         repo = ConversationRepository(db_session)
         repo.save("sess-002", "hi", "hello!", "greeting", 0.90, "direct_answer")
-        repo.save("sess-002", "where is my order?", "what's your order?", "order_status", 0.88, "direct_answer")
+        repo.save(
+            "sess-002",
+            "where is my order?",
+            "what's your order?",
+            "order_status",
+            0.88,
+            "direct_answer",
+        )
         convs = repo.get_by_session(session_id="sess-002")
         assert len(convs) == 2
 
@@ -65,7 +71,9 @@ class TestFeedbackRepository:
 
     def test_save_feedback_with_correction(self, db_session: Session) -> None:
         conv_repo = ConversationRepository(db_session)
-        conv = conv_repo.save("sess-fb2", "order?", "what's your email?", "account_access", 0.65, "direct_answer")
+        conv = conv_repo.save(
+            "sess-fb2", "order?", "what's your email?", "account_access", 0.65, "direct_answer"
+        )
 
         fb_repo = FeedbackRepository(db_session)
         fb = fb_repo.save(
@@ -81,7 +89,9 @@ class TestFeedbackRepository:
         conv_repo = ConversationRepository(db_session)
         fb_repo = FeedbackRepository(db_session)
 
-        conv = conv_repo.save("sess-rt", "track my package", "...", "account_access", 0.55, "direct_answer")
+        conv = conv_repo.save(
+            "sess-rt", "track my package", "...", "account_access", 0.55, "direct_answer"
+        )
         fb_repo.save(
             conversation_id=conv.id,
             rating=1,
@@ -100,7 +110,13 @@ class TestFeedbackRepository:
 
         for i, rating in enumerate([5, 4, 2, 1]):
             conv = conv_repo.save(f"sess-stat-{i}", "hi", "hello", "greeting", 0.9, "direct_answer")
-            fb_repo.save(conversation_id=conv.id, rating=rating, corrected_intent=None, corrected_response=None, comment=None)
+            fb_repo.save(
+                conversation_id=conv.id,
+                rating=rating,
+                corrected_intent=None,
+                corrected_response=None,
+                comment=None,
+            )
 
         stats = fb_repo.get_stats()
         assert stats["total_feedback"] == 4

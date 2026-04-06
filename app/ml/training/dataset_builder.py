@@ -11,7 +11,6 @@ from sklearn.model_selection import train_test_split
 from app.core.constants import SUPPORTED_INTENTS
 from app.ml.preprocessing.normalizer import TextNormalizer
 
-
 DATASET_PATH = pathlib.Path("app/ml/datasets/intents.json")
 RANDOM_SEED = 42
 
@@ -30,7 +29,8 @@ class DatasetBuilder:
     def load_raw_data(self) -> dict[str, Any]:
         """Load the raw intents JSON file."""
         with self._path.open() as f:
-            return json.load(f)
+            result: dict[str, Any] = json.load(f)
+            return result
 
     def build_label_map(self) -> dict[str, int]:
         """Return a stable tag -> integer mapping based on SUPPORTED_INTENTS order."""

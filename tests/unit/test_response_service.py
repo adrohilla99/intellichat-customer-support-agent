@@ -1,17 +1,17 @@
 """Tests for the response orchestration layer."""
 
-import pytest
-
 
 class TestResponseOrchestrator:
     def setup_method(self) -> None:
-        from app.services.response_service import ResponseOrchestrator
         from app.services.context_service import SessionContext
+        from app.services.response_service import ResponseOrchestrator
+
         self.orchestrator = ResponseOrchestrator()
         self.ctx = SessionContext(session_id="test-sess")
 
     def test_greeting_returns_direct_response(self) -> None:
         from app.ml.training.predict import PredictionResult
+
         result = PredictionResult(
             intent="greeting", confidence=0.92, routing="direct_answer", all_scores={}
         )
@@ -21,6 +21,7 @@ class TestResponseOrchestrator:
 
     def test_order_status_without_slot_asks_for_order_number(self) -> None:
         from app.ml.training.predict import PredictionResult
+
         result = PredictionResult(
             intent="order_status", confidence=0.88, routing="direct_answer", all_scores={}
         )
@@ -29,6 +30,7 @@ class TestResponseOrchestrator:
 
     def test_order_status_with_slot_gives_direct_response(self) -> None:
         from app.ml.training.predict import PredictionResult
+
         self.ctx.set_slot("order_number", "ORD-555")
         result = PredictionResult(
             intent="order_status", confidence=0.88, routing="direct_answer", all_scores={}
@@ -39,6 +41,7 @@ class TestResponseOrchestrator:
 
     def test_fallback_routing_returns_safe_response(self) -> None:
         from app.ml.training.predict import PredictionResult
+
         result = PredictionResult(
             intent="fallback", confidence=0.20, routing="fallback", all_scores={}
         )
@@ -49,18 +52,24 @@ class TestResponseOrchestrator:
 
     def test_escalation_intent_suggests_handoff(self) -> None:
         from app.ml.training.predict import PredictionResult
+
         result = PredictionResult(
             intent="escalation_request", confidence=0.90, routing="direct_answer", all_scores={}
         )
         response = self.orchestrator.respond(result, self.ctx, "I want to talk to a human")
         response_lower = response.lower()
-        assert any(word in response_lower for word in ["agent", "human", "escalat", "transfer", "support"])
+        assert any(
+            word in response_lower for word in ["agent", "human", "escalat", "transfer", "support"]
+        )
 
     def test_complaint_intent_is_empathetic(self) -> None:
         from app.ml.training.predict import PredictionResult
+
         result = PredictionResult(
             intent="complaint", confidence=0.85, routing="direct_answer", all_scores={}
         )
         response = self.orchestrator.respond(result, self.ctx, "this is terrible")
         response_lower = response.lower()
-        assert any(word in response_lower for word in ["sorry", "apologize", "understand", "frustrat"])
+        assert any(
+            word in response_lower for word in ["sorry", "apologize", "understand", "frustrat"]
+        )

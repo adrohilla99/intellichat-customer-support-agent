@@ -1,7 +1,5 @@
 """Smoke tests for the TensorFlow intent classifier model factory."""
 
-import numpy as np
-import pytest
 import tensorflow as tf
 
 from app.ml.models.intent_classifier import build_intent_classifier
