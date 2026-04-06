@@ -2,12 +2,11 @@
 
 import logging
 import sys
-from typing import Optional
 
 from app.core.config import get_settings
 
 
-def configure_logging(level: Optional[str] = None) -> None:
+def configure_logging(level: str | None = None) -> None:
     """Set up root logger with a consistent format.
 
     Args:

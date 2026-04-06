@@ -6,7 +6,6 @@ without needing real trained artifacts on disk.
 
 import pathlib
 from contextlib import asynccontextmanager
-from typing import Optional
 
 from fastapi import Depends, FastAPI, HTTPException
 from sqlalchemy.orm import Session
@@ -26,7 +25,7 @@ from app.services.response_service import ResponseOrchestrator
 configure_logging()
 
 
-def create_app(predictor_override: Optional[IntentPredictor] = None) -> FastAPI:
+def create_app(predictor_override: IntentPredictor | None = None) -> FastAPI:
     """Create and configure the FastAPI application.
 
     Args:
@@ -42,9 +41,7 @@ def create_app(predictor_override: Optional[IntentPredictor] = None) -> FastAPI:
     if predictor_override is not None:
         predictor = predictor_override
     else:
-        predictor = IntentPredictor(
-            artifacts_dir=pathlib.Path(settings.model_artifacts_dir)
-        )
+        predictor = IntentPredictor(artifacts_dir=pathlib.Path(settings.model_artifacts_dir))
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):  # type: ignore[no-untyped-def]
@@ -54,6 +51,7 @@ def create_app(predictor_override: Optional[IntentPredictor] = None) -> FastAPI:
                 predictor.load()
             except Exception as exc:
                 import logging
+
                 logging.getLogger(__name__).warning(
                     "Could not load model artifact: %s. Predictions will fail.", exc
                 )

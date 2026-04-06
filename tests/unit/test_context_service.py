@@ -1,7 +1,6 @@
 """Tests for the session context manager."""
 
-import pytest
-from app.services.context_service import SessionContext, ContextService
+from app.services.context_service import ContextService, SessionContext
 
 
 class TestSessionContext:

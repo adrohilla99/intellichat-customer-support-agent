@@ -12,14 +12,13 @@ Response selection pipeline:
 4. Otherwise: select a response template for the intent
 """
 
-import random
-import pathlib
 import json
-from typing import Optional
+import pathlib
+import random
 
+from app.core.constants import FALLBACK_INTENT, SLOT_COLLECTING_INTENTS
 from app.ml.training.predict import PredictionResult
 from app.services.context_service import SessionContext
-from app.core.constants import SLOT_COLLECTING_INTENTS, ESCALATION_INTENTS, FALLBACK_INTENT
 
 DATASET_PATH = pathlib.Path("app/ml/datasets/intents.json")
 
@@ -31,9 +30,7 @@ SLOT_PROMPTS: dict[str, dict[str, str]] = {
         "order_number": "To process your refund, I'll need your order number. Could you provide it?",
         "refund_reason": "Thanks. Could you briefly describe the reason for your refund request?",
     },
-    "cancel_order": {
-        "order_number": "I can help with the cancellation. What's your order number?"
-    },
+    "cancel_order": {"order_number": "I can help with the cancellation. What's your order number?"},
     "account_access": {
         "issue_type": (
             "Could you clarify what's happening? For example: are you unable to log in, "
@@ -134,7 +131,7 @@ class ResponseOrchestrator:
         intent: str,
         context: SessionContext,
         user_message: str,
-    ) -> Optional[str]:
+    ) -> str | None:
         """Return a slot-request prompt if any required slot is missing.
 
         Attempts basic extraction before asking: if the user message contains
@@ -144,7 +141,10 @@ class ResponseOrchestrator:
             Prompt string if a slot is missing, None if all slots are filled.
         """
         import re
-        order_match = re.search(r"\bORD-\d+\b|\border\s*#?\s*(\d{4,})\b", user_message, re.IGNORECASE)
+
+        order_match = re.search(
+            r"\bORD-\d+\b|\border\s*#?\s*(\d{4,})\b", user_message, re.IGNORECASE
+        )
         if order_match and context.get_slot("order_number") is None:
             order_num = order_match.group(0).replace(" ", "").replace("#", "")
             context.set_slot("order_number", order_num.upper())

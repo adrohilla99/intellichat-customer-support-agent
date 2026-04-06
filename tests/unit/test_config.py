@@ -18,7 +18,7 @@ def test_get_settings_returns_singleton() -> None:
 
 
 def test_supported_intents_list() -> None:
-    from app.core.constants import SUPPORTED_INTENTS, FALLBACK_INTENT
+    from app.core.constants import FALLBACK_INTENT, SUPPORTED_INTENTS
 
     assert "greeting" in SUPPORTED_INTENTS
     assert "order_status" in SUPPORTED_INTENTS

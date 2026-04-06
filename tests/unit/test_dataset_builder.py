@@ -1,10 +1,9 @@
 """Tests for dataset builder: label encoding and train/val/test splits."""
 
-import numpy as np
 import pytest
 
-from app.ml.training.dataset_builder import DatasetBuilder
 from app.core.constants import SUPPORTED_INTENTS
+from app.ml.training.dataset_builder import DatasetBuilder
 
 
 @pytest.fixture
@@ -36,7 +35,7 @@ def test_build_examples_returns_texts_and_labels(builder: DatasetBuilder) -> Non
     assert len(texts) == len(labels)
     assert len(texts) > 0
     assert all(isinstance(t, str) for t in texts)
-    assert all(isinstance(l, int) for l in labels)
+    assert all(isinstance(lbl, int) for lbl in labels)
 
 
 def test_split_produces_three_sets(builder: DatasetBuilder) -> None:
@@ -51,9 +50,7 @@ def test_split_sizes_add_up(builder: DatasetBuilder) -> None:
     texts, labels = builder.build_examples()
     splits = builder.split(texts, labels)
     total = (
-        len(splits["train"]["texts"])
-        + len(splits["val"]["texts"])
-        + len(splits["test"]["texts"])
+        len(splits["train"]["texts"]) + len(splits["val"]["texts"]) + len(splits["test"]["texts"])
     )
     assert total == len(texts)
 

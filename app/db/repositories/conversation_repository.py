@@ -1,6 +1,5 @@
 """Repository for conversation turn persistence."""
 
-from typing import Optional
 
 from sqlalchemy.orm import Session
 
@@ -44,6 +43,6 @@ class ConversationRepository:
             .all()
         )
 
-    def get_by_id(self, conversation_id: int) -> Optional[Conversation]:
+    def get_by_id(self, conversation_id: int) -> Conversation | None:
         """Return a conversation by primary key."""
         return self._session.get(Conversation, conversation_id)

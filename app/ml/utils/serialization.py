@@ -24,7 +24,8 @@ def load_metadata(artifacts_dir: pathlib.Path) -> dict[str, Any]:
     if not path.exists():
         raise FileNotFoundError(f"metadata.json not found in {artifacts_dir}")
     with path.open() as f:
-        return json.load(f)
+        result: dict[str, Any] = json.load(f)
+        return result
 
 
 def save_label_map(label_map: dict[str, int], artifacts_dir: pathlib.Path) -> None:
@@ -41,7 +42,8 @@ def load_label_map(artifacts_dir: pathlib.Path) -> dict[str, int]:
     if not path.exists():
         raise FileNotFoundError(f"label_map.json not found in {artifacts_dir}")
     with path.open() as f:
-        return json.load(f)
+        result: dict[str, int] = json.load(f)
+        return result
 
 
 def build_training_metadata(

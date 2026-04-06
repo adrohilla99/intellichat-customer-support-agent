@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     max_sequence_length: int = Field(default=50)
     vocab_size: int = Field(default=3000)
 
-    api_host: str = Field(default="0.0.0.0")
+    api_host: str = Field(default="0.0.0.0")  # nosec B104 — configurable via env in production
     api_port: int = Field(default=8000)
 
 

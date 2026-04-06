@@ -4,12 +4,13 @@ Simulates a realistic support session: greeting, order status inquiry
 with slot collection, feedback submission, and session inspection.
 """
 
+from unittest.mock import MagicMock
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
-from unittest.mock import MagicMock
 
 from app.db.base import Base
 from app.db.session import get_db
@@ -81,11 +82,14 @@ def test_full_support_session(e2e_client: TestClient) -> None:
     assert sess_data["previous_intent"] == "order_status"
 
     # Feedback on first turn
-    fb_r = e2e_client.post("/feedback", json={
-        "conversation_id": conv_id_1,
-        "rating": 4,
-        "comment": "Helpful but I had to provide the order number.",
-    })
+    fb_r = e2e_client.post(
+        "/feedback",
+        json={
+            "conversation_id": conv_id_1,
+            "rating": 4,
+            "comment": "Helpful but I had to provide the order number.",
+        },
+    )
     assert fb_r.status_code == 200
     assert fb_r.json()["rating"] == 4
 

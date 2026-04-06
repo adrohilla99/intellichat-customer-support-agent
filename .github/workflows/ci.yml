@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop, "feature/**", "chore/**", "fix/**", "docs/**"]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  lint:
+    name: Lint (ruff + black)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install lint tools
+        run: pip install black ruff
+      - name: Check formatting
+        run: black --check .
+      - name: Check lint rules
+        run: ruff check .
+
+  typecheck:
+    name: Type check (mypy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          pip install -e ".[dev]"
+      - name: Run mypy
+        run: mypy app --ignore-missing-imports
+
+  test:
+    name: Tests (pytest + coverage)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          pip install -e ".[dev]"
+      - name: Download NLTK data
+        run: python scripts/download_nltk_data.py
+      - name: Run unit and integration tests
+        # Skip e2e tests in CI since they need a trained artifact and TF is heavy.
+        # The e2e suite runs locally after: make train && make test
+        run: |
+          pytest tests/unit tests/integration -q --cov=app --cov-report=term-missing
+        env:
+          DATABASE_URL: "sqlite:///./test_intellichat.db"
+
+  security:
+    name: Security scan (bandit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install bandit
+        run: pip install bandit
+      - name: Run bandit
+        run: bandit -r app -ll -q

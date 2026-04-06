@@ -4,12 +4,13 @@ The demo uses POST /chat, POST /feedback, GET /health, GET /sessions/{id}.
 These tests verify those paths work correctly for the demo's usage patterns.
 """
 
+from unittest.mock import MagicMock
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
-from unittest.mock import MagicMock
 
 from app.db.base import Base
 from app.db.session import get_db

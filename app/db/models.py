@@ -48,13 +48,11 @@ class Feedback(Base):
         Integer, ForeignKey("conversations.id"), nullable=False, index=True
     )
     rating: Mapped[int] = mapped_column(Integer, nullable=False)  # 1-5
-    corrected_intent: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
-    corrected_response: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    comment: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    corrected_intent: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    corrected_response: Mapped[str | None] = mapped_column(Text, nullable=True)
+    comment: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime, server_default=func.now(), nullable=False
     )
 
-    conversation: Mapped["Conversation"] = relationship(
-        "Conversation", back_populates="feedback"
-    )
+    conversation: Mapped["Conversation"] = relationship("Conversation", back_populates="feedback")

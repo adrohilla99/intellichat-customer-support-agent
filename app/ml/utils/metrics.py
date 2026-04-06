@@ -1,7 +1,5 @@
 """Evaluation metric helpers for the intent classifier."""
 
-import numpy as np
-
 
 def class_accuracy(
     y_true: list[int], y_pred: list[int], label_map: dict[str, int]

@@ -22,7 +22,7 @@ def load_and_validate(dataset_path: pathlib.Path) -> dict[str, Any]:
 
     try:
         with dataset_path.open() as f:
-            data = json.load(f)
+            data: dict[str, Any] = json.load(f)
     except json.JSONDecodeError as exc:
         raise DatasetValidationError(f"Invalid JSON: {exc}") from exc
 

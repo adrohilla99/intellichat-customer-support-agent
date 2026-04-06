@@ -27,7 +27,8 @@ class TextNormalizer:
 
     def tokenize(self, text: str) -> list[str]:
         """Tokenize a pre-cleaned string using NLTK word_tokenize."""
-        return word_tokenize(text)
+        tokens: list[str] = word_tokenize(text)
+        return tokens
 
     def stem(self, tokens: list[str]) -> list[str]:
         """Apply Porter stemming to a list of tokens."""
