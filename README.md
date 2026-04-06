@@ -18,3 +18,21 @@ make serve
 ```
 
 Full setup instructions will be added as features land.
+
+## Running the Demo
+
+First start the API backend:
+
+```bash
+make serve
+```
+
+In a separate terminal, launch the Streamlit interface:
+
+```bash
+streamlit run demo/streamlit_app.py
+```
+
+Open http://localhost:8501 in your browser.
+
+The demo connects to the FastAPI backend at `localhost:8000`. Each message is classified by the local intent model. The sidebar shows your session ID, API status, and example prompts to try. After each bot response, you can expand the feedback panel to rate the answer and optionally provide a corrected intent — those corrections are stored and can be exported for retraining.
