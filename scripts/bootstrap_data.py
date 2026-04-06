@@ -13,9 +13,9 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 
-from app.db.session import get_db_context, init_db
 from app.db.repositories.conversation_repository import ConversationRepository
 from app.db.repositories.feedback_repository import FeedbackRepository
+from app.db.session import get_db_context, init_db
 
 
 def main() -> None:
